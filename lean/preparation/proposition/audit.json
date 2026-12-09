@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum over Fin 0 is zero, so normalization excludes an empty mixture. Individual weights can be zero.",
+      "clause": "finite-mixture-parameters",
+      "conclusion": "The consequent is required for every mixture satisfying these restrictions and the further physical and integrability premises.",
+      "definitions": "The family w contains mixture weights, μx and μp contain component means, and a, b and c contain component covariance entries.",
+      "dependencies": "The Lean target uses the standard natural numbers, the finite type Fin n and a finite sum in Mathlib.",
+      "hypotheses": "Every weight is nonnegative and the sum over the entire index type equals one.",
+      "nonvacuity": "The fixed result supplies n = 2 with both weights equal to one half and both mean families equal to (6, −6).",
+      "quantifiers": "The proposition quantifies over every natural number n and every six real-valued families on Fin n.",
+      "scope_and_credit": "The finite mixture parameterization follows TrureTuring claim L54–60 and restricts the all-state reading of Hertz, Jabbour and Cerf Eq. (25).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality Δ_i = 1/4 is allowed, with a strictly positive determinant. The cross entry can have either sign or vanish.",
+      "clause": "physical-component-covariance",
+      "conclusion": "The constraints give positive definite covariance for every Gaussian component and retain the component Heisenberg threshold.",
+      "definitions": "The symmetric one-mode covariance matrix has diagonals a_i and c_i, two equal cross entries b_i and determinant Δ_i = a_i c_i − b_i².",
+      "dependencies": "The correspondence uses the symmetrized covariance and its determinant bound in Eqs. (3) and (5) of the pinned paper.",
+      "hypotheses": "Both diagonals are strictly positive and the determinant is at least one quarter, as appropriate to ℏ = 1.",
+      "nonvacuity": "Each displaced vacuum in the fixed result uses a_i = c_i = 1/2 and b_i = 0, giving Δ_i = 1/4.",
+      "quantifiers": "The diagonal and determinant tests apply separately to each index i, including indices of weight zero.",
+      "scope_and_credit": "The paper supplies the physical covariance condition. The per-component real-array encoding comes from TrureTuring claim L55–58.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At b_i = 0 the exponent separates into the two independent Gaussian terms. Δ_i is bounded away from zero.",
+      "clause": "gaussian-component",
+      "conclusion": "The centered quadratic form has coefficients c_i, −2b_i and a_i for the position square, cross product and momentum square.",
+      "definitions": "The prefactor is the reciprocal of 2π√Δ_i. The exponent is minus the quadratic form of the inverse covariance divided by two.",
+      "dependencies": "Mathlib supplies the real exponential, square root and π. The explicit Wigner density agrees with the pinned definition L27–31.",
+      "hypotheses": "The preceding determinant and diagonal tests give real positive normalization and an everywhere positive Gaussian component.",
+      "nonvacuity": "The fixed witness uses two ordinary shifted Gaussians of covariance I/2 and verifies the conditions on both components.",
+      "quantifiers": "Each component is a real density function of both real phase-space coordinates and is evaluated at every x and p.",
+      "scope_and_credit": "The one-mode Gaussian Wigner encoding comes from the archive and the pinned declaration. The physical interpretation uses the paper’s symmetrized moment convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-weight component contributes zero. A single component with weight one gives its own Wigner density.",
+      "clause": "weighted-mixture",
+      "conclusion": "The subsequent marginals, moments and covariance correction all take this common W as input.",
+      "definitions": "W is the pointwise weighted sum of the component Wigner densities evaluated at the two common coordinates x and p.",
+      "dependencies": "The displayed finite sum expands the mixture construction used in the pinned claim at L59–60. The pinned result exposes that sum at L408–412.",
+      "hypotheses": "The weights are nonnegative and have total one, so this sum describes the Wigner representation of a convex mixture.",
+      "nonvacuity": "The theorem result instantiates W with equal weights on the displaced vacua whose two phase-space means are (6,6) and (−6,−6).",
+      "quantifiers": "The same finite index set and the same weights are used at every point of the real phase plane.",
+      "scope_and_credit": "The finite mixture is the registered test class for the source all-state conjecture. The target uses this class throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero density contributes zero to entropy. In the Lean expression the product by zero yields zero under the total real logarithm.",
+      "clause": "marginals-and-entropy",
+      "conclusion": "The two integrals produce the marginal entropies denoted h(x) and h(p) in Eqs. (7) and (25) of the source.",
+      "definitions": "W_x integrates over p, W_p integrates over x, and h(f) is the negative Lebesgue integral of f times its natural logarithm.",
+      "dependencies": "These are the quadrature marginals and Shannon differential entropy of Eqs. (7)–(8), expressed using Mathlib volume integration.",
+      "hypotheses": "The entropy integrands of both marginals must satisfy the explicit integrability premises of the target.",
+      "nonvacuity": "The fixed theorem uses the integrable entropy of both marginals of witnessW 6 when applying the universal statement.",
+      "quantifiers": "The x and p marginals are functions on the real line, and the entropy definition is applied separately to each marginal.",
+      "scope_and_credit": "Hertz, Jabbour and Cerf supply the quadrature convention. The fixed TrureTuring definitions L33–37 give the matching analytic encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Component displacements may differ. The center for the covariance is the single mean of the entire weighted mixture.",
+      "clause": "phase-space-means",
+      "conclusion": "The two means center the corresponding coordinate factors in each of the three covariance integrals.",
+      "definitions": "The vector mean in the manuscript is represented componentwise by the two integrals of x W and p W.",
+      "dependencies": "The target uses product Lebesgue volume and the pinned meanX and meanP bodies in L39–41.",
+      "hypotheses": "Normalization and the phase-space second-moment premise ensure that the first moments exist for these Gaussian mixtures.",
+      "nonvacuity": "The two opposite displacements in the fixed equal-weight witness give a mixture with both means zero.",
+      "quantifiers": "The mean integrals run over both real coordinates for each admissible mixture W.",
+      "scope_and_credit": "The paper uses quadrature means to center Eq. (3). The phase-space realization follows the archive and fixed declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cross entry can vanish. Distinct component means can produce a nonzero mixture cross entry even when the component cross entries vanish.",
+      "clause": "central-covariance",
+      "conclusion": "The entries γ_xx, γ_pp and γ_xp are the variances and symmetrized covariance used in the logarithmic correction.",
+      "definitions": "The diagonal integrands are the squares of the centered coordinates times W, and the cross integrand is the product of both centered coordinates times W.",
+      "dependencies": "The Wigner central moments implement the symmetrized quadrature entries of paper Eq. (3), with the same three integral bodies as pinned L43–50.",
+      "hypotheses": "The second-moment assumption and the finite probability mass support the centered second and mixed moments.",
+      "nonvacuity": "For the pinned witness both component covariances are I/2 and the mixture cross entry is 36 from the spread of the means.",
+      "quantifiers": "All covariance entries are evaluated for the whole mixture on the real phase plane.",
+      "scope_and_credit": "The paper supplies the covariance convention and the pinned target implements it analytically on the specified Wigner mixture class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The moment factor is x squared plus p squared, measured about the origin. Centering happens in the covariance definitions.",
+      "clause": "integrability",
+      "conclusion": "These hypotheses ensure finite quantities for the entropy and moment expressions used in the consequent.",
+      "definitions": "The first two integrands are the marginal densities multiplied by their natural logarithms. The last is the radial quadratic moment integrand.",
+      "dependencies": "The corresponding predicates appear in exactly the same order as pinned claim L61–63 and apply to the same W.",
+      "hypotheses": "Each marginal condition uses real Lebesgue measure. The final Integrable predicate uses Lebesgue volume on the real product plane.",
+      "nonvacuity": "Pinned result L421–422 explicitly supplies the two mixture entropy integrability proofs and the second-moment integrability proof.",
+      "quantifiers": "The target imposes all three integrability premises on every admissible choice before requiring the inequality.",
+      "scope_and_credit": "The small class and exact finiteness premises come from the fixed TrureTuring encoding of the paper’s entropy and covariance expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero cross covariance the ratio equals one and the correction vanishes. The mixture covariance has positive determinant.",
+      "clause": "covariance-corrected-bound",
+      "conclusion": "The corrected sum subtracts the logarithmic term and is at least ln(πe), written in Lean with the bound on the left of ≤.",
+      "definitions": "The correction is half the natural log of γ_xx γ_pp divided by det γ, with det γ = γ_xx γ_pp − γ_xp².",
+      "dependencies": "The result has type ¬ claim at the pinned revision. The target uses the same definitions and weighted-sum expansion in the same inequality.",
+      "hypotheses": "The normalization ℏ = 1 turns the source threshold into ln(πe). The component conditions imply a positive definite mixture covariance by the covariance decomposition.",
+      "nonvacuity": "The fixed theorem exhibits admissible parameters giving a strict violation at the equal mixture of the two displaced vacua.",
+      "quantifiers": "Lean asserts the lower bound universally over admissible finite single-mode mixtures, as posed in the frozen question.",
+      "scope_and_credit": "Hertz, Jabbour and Cerf formulated Eq. (25) in 2017 and offered a partial argument. TrureTuring supplies the formal refutation on this finite-mixture class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2378e5c97bac565f62af9515e7d5d9c3de2456a4cc89d3aedce8cb4e0fcf7019",
+  "repository": "lean4human/L4H-20261209-175255-7655-HertzJabbourCerfCovarianceBoundGaussianMixtures",
+  "reviewer_operation": "site-review-f2rl5NLkYkEf5Hsau1TaKGq_kemz4tuaND0UevyrWhc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and target cover the complete finite one-mode Gaussian-mixture instance of Eq. (25), with the same universal quantifiers, normalized weights, component covariances, Gaussian density, mixture, marginal entropies, central moments, three integrability hypotheses and corrected bound. Eq. (26) is the corresponding entropy-power form. The cited source treats the all-state assertion through a partial argument dependent on uniqueness and concavity. The prior Lean result directly negates this exact finite-mixture proposition.",
+  "source_digest": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc",
+  "target_id": "proposition"
+}
