@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175255-7655-HertzJabbourCerfCovarianceBoundGaussianMixtures",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the covariance-corrected entropy-power uncertainty relation hold for every finite mixture of physical one-mode Gaussian states satisfying the assumptions below? In units with $\\hbar=1$, the relation takes the following entropic form, Eq. (25) of Hertz, Jabbour and Cerf.\n\n$$h(W_x)+h(W_p)-\\frac12\\ln\\!\\left(\\frac{\\gamma_{xx}\\gamma_{pp}}{\\det\\gamma}\\right)\\ge\\ln(\\pi e),\\qquad \\det\\gamma=\\gamma_{xx}\\gamma_{pp}-\\gamma_{xp}^{2}.$$",
+          "title": "Hertz–Jabbour–Cerf covariance-corrected entropy-power uncertainty relation for finite one-mode Gaussian mixtures",
+          "value": "The proposed correction raises the usual quadrature entropy bound when the position–momentum covariance is nonzero. Finite Gaussian mixtures test the correction on mixed states built from Gaussian components."
+        },
+        "zh": {
+          "statement": "对于满足下列假设的任意物理单模高斯态的有限混合，协方差修正熵功率不确定性关系是否成立？取 $\\hbar=1$ 时，该关系的熵形式为 Hertz、Jabbour 与 Cerf 的式 (25)。\n\n$$h(W_x)+h(W_p)-\\frac12\\ln\\!\\left(\\frac{\\gamma_{xx}\\gamma_{pp}}{\\det\\gamma}\\right)\\ge\\ln(\\pi e),\\qquad \\det\\gamma=\\gamma_{xx}\\gamma_{pp}-\\gamma_{xp}^{2}.$$",
+          "title": "Hertz–Jabbour–Cerf 协方差修正熵功率不确定性关系的单模高斯态有限混合情形",
+          "value": "位置与动量的协方差非零时，这一修正提高通常的正交分量熵下界。有限高斯混合可用于检验该修正在由高斯分量组成的混合态上是否成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Michael G. Jabbour",
+          "Nicolas J. Cerf"
+        ],
+        "locator": "arXiv:1702.07286v2, §III.B, p. 5, Eq. (25), equivalent entropy-power form Eq. (26), and the all-state assertion immediately after Eq. (25). See §III.C, pp. 6–8, for the partial variational argument.",
+        "path": "README.md",
+        "prior_credit": "Hertz, Jabbour and Cerf state Eq. (25) for all states and give a partial argument that assumes uniqueness of the Gaussian minimizers and concavity for the mixed-state extension. TrureTuring's pinned result refutes the inequality on the stated finite-mixture class by exhibiting a mixture of two displaced vacuum states.",
+        "revision": "495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
+        "sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc"
+      },
+      "state": "preparing",
+      "target_digest": "5c1fe0a5ed0fb76d2008e4b05e8af27bc12c830952ad775b78e94ae83cb166b5"
+    }
+  }
 }
