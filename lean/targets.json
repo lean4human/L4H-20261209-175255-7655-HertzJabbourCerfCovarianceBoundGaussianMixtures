@@ -24,6 +24,30 @@
           "value": "位置与动量的协方差非零时，这一修正提高通常的正交分量熵下界。有限高斯混合可用于检验该修正在由高斯分量组成的混合态上是否成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Normalization excludes n = 0 and admits individual zero weights. The determinant threshold includes equality at 1/4. The strictly positive definite mixture covariance keeps the logarithm defined.",
+        "correspondence": {
+          "conclusion": "Subtract half the natural logarithm of the ratio of the product of the mixture variances to the mixture covariance determinant. The resulting sum is at least ln(πe).",
+          "correspondence": "The frozen target matches pinned claim after expanding the finite mixture, with matching quantifiers, integrals and inequality direction. Its negation is the type of the cited result after unfolding these definitions.",
+          "definitions": "Use the quadrature entropies and Wigner marginals of Eqs. (7)–(8) and the central symmetrized covariance of Eq. (3), applied to explicit Gaussian mixtures.",
+          "hypotheses": "Each finite family has nonnegative normalized weights and physical component covariances. The two marginal entropy integrands and the radial second-moment integrand are integrable.",
+          "reviewer": "site-review-f2rl5NLkYkEf5Hsau1TaKGq_kemz4tuaND0UevyrWhc",
+          "scope": "This registration fixes the finite mixtures of physical one-mode Gaussian Wigner densities appearing in the archive. The paper formulates an all-state bound, and the finite-mixture specialization suffices for the cited refutation.",
+          "source_statement": "Hertz, Jabbour and Cerf, arXiv:1702.07286v2, §III.B p. 5 Eq. (25) and its all-state assertion. Eq. (26) is the entropy-power form."
+        },
+        "dependencies": "The frozen target imports Mathlib for real functions, finite sums and Lebesgue integration. The fixed upstream result provides the disproof. The Wigner interpretation is documented in the archive.",
+        "domains": "The component index type is Fin n for n a natural number. Parameters and quadratures are real, marginals live on the real line, and means and covariances use the real product plane.",
+        "evidence": {
+          "audit_sha256": "cf1867186469b8199d4e3c348b8b05cc04c96729821f80921a8263d14f2a95fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2378e5c97bac565f62af9515e7d5d9c3de2456a4cc89d3aedce8cb4e0fcf7019"
+        },
+        "nonvacuity": "The fixed disproof instantiates the entire antecedent using two half-weight displaced vacua with means (6,6) and (−6,−6) and supplies all three integrability premises.",
+        "preparer": "site-publication-495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
+        "reviewer": "site-review-f2rl5NLkYkEf5Hsau1TaKGq_kemz4tuaND0UevyrWhc",
+        "source_sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc",
+        "target_digest": "5c1fe0a5ed0fb76d2008e4b05e8af27bc12c830952ad775b78e94ae83cb166b5"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -36,7 +60,7 @@
         "revision": "495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
         "sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c1fe0a5ed0fb76d2008e4b05e8af27bc12c830952ad775b78e94ae83cb166b5"
     }
   }
