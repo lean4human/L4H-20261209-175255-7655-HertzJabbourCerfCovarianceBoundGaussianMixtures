@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a natural number and $w_i,\\mu_{xi},\\mu_{pi},a_i,b_i,c_i$ be real parameters indexed by $i\\in\\mathrm{Fin}(n)$. Assume $w_i\\ge0$, $\\sum_i w_i=1$, $a_i>0$, $c_i>0$, and $\\Delta_i=a_ic_i-b_i^2\\ge1/4$. The component Wigner densities and their mixture are given by",
+      "id": "finite-mixture-parameters",
+      "lean_fragment": "  ∀ (n : ℕ) (w μx μp a b c : Fin n → ℝ),\n    (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a natural number and $w_i,\\mu_{xi},\\mu_{pi},a_i,b_i,c_i$ be real parameters indexed by $i\\in\\mathrm{Fin}(n)$. Assume $w_i\\ge0$, $\\sum_i w_i=1$, $a_i>0$, $c_i>0$, and $\\Delta_i=a_ic_i-b_i^2\\ge1/4$. The component Wigner densities and their mixture are given by",
+      "id": "physical-component-covariance",
+      "lean_fragment": "    (∀ i, 0 < a i) → (∀ i, 0 < c i) →\n    (∀ i, (1 : ℝ) / 4 ≤ a i * c i - b i ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G_i(x,p)=\\frac{1}{2\\pi\\sqrt{\\Delta_i}}\\exp\\!\\left(-\\frac{c_i(x-\\mu_{xi})^2-2b_i(x-\\mu_{xi})(p-\\mu_{pi})+a_i(p-\\mu_{pi})^2}{2\\Delta_i}\\right),\\qquad W(x,p)=\\sum_i w_iG_i(x,p).$$",
+      "id": "gaussian-component",
+      "lean_fragment": "noncomputable def HertzJabbourCerf2017.gaussianWigner (μx μp a b c x p : ℝ) : ℝ :=\n  (2 * Real.pi * Real.sqrt (a * c - b ^ 2))⁻¹ *\n    Real.exp (-(c * (x - μx) ^ 2 - 2 * b * (x - μx) * (p - μp) +\n      a * (p - μp) ^ 2) / (2 * (a * c - b ^ 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G_i(x,p)=\\frac{1}{2\\pi\\sqrt{\\Delta_i}}\\exp\\!\\left(-\\frac{c_i(x-\\mu_{xi})^2-2b_i(x-\\mu_{xi})(p-\\mu_{pi})+a_i(p-\\mu_{pi})^2}{2\\Delta_i}\\right),\\qquad W(x,p)=\\sum_i w_iG_i(x,p).$$",
+      "id": "weighted-mixture",
+      "lean_fragment": "    let W := fun x p => ∑ i : Fin n,\n      w i * HertzJabbourCerf2017.gaussianWigner (μx i) (μp i) (a i) (b i) (c i) x p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadrature densities are $W_x(x)=\\int_{\\mathbb R} W(x,p)\\,dp$ and $W_p(p)=\\int_{\\mathbb R} W(x,p)\\,dx$. The Shannon differential entropy is $h(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt$, with $0\\ln 0=0$. Write $(\\bar x,\\bar p)=\\int_{\\mathbb R^2}(x,p)\\,W(x,p)\\,dx\\,dp$ for the phase-space means. The covariance entries of the mixture are",
+      "id": "marginals-and-entropy",
+      "lean_fragment": "noncomputable def HertzJabbourCerf2017.marginalX (W : ℝ → ℝ → ℝ) (x : ℝ) : ℝ := ∫ p, W x p\n\nnoncomputable def HertzJabbourCerf2017.marginalP (W : ℝ → ℝ → ℝ) (p : ℝ) : ℝ := ∫ x, W x p\n\nnoncomputable def HertzJabbourCerf2017.densityEntropy (f : ℝ → ℝ) : ℝ := -(∫ x, f x * Real.log (f x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadrature densities are $W_x(x)=\\int_{\\mathbb R} W(x,p)\\,dp$ and $W_p(p)=\\int_{\\mathbb R} W(x,p)\\,dx$. The Shannon differential entropy is $h(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt$, with $0\\ln 0=0$. Write $(\\bar x,\\bar p)=\\int_{\\mathbb R^2}(x,p)\\,W(x,p)\\,dx\\,dp$ for the phase-space means. The covariance entries of the mixture are",
+      "id": "phase-space-means",
+      "lean_fragment": "noncomputable def HertzJabbourCerf2017.meanX (W : ℝ → ℝ → ℝ) : ℝ := ∫ r : ℝ × ℝ, r.1 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.meanP (W : ℝ → ℝ → ℝ) : ℝ := ∫ r : ℝ × ℝ, r.2 * W r.1 r.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadrature densities are $W_x(x)=\\int_{\\mathbb R} W(x,p)\\,dp$ and $W_p(p)=\\int_{\\mathbb R} W(x,p)\\,dx$. The Shannon differential entropy is $h(f)=-\\int_{\\mathbb R} f(t)\\ln f(t)\\,dt$, with $0\\ln 0=0$. Write $(\\bar x,\\bar p)=\\int_{\\mathbb R^2}(x,p)\\,W(x,p)\\,dx\\,dp$ for the phase-space means. The covariance entries of the mixture are\n\n$$\\gamma_{xx}=\\int_{\\mathbb R^2}(x-\\bar x)^2W(x,p)\\,dx\\,dp,\\qquad \\gamma_{pp}=\\int_{\\mathbb R^2}(p-\\bar p)^2W(x,p)\\,dx\\,dp,$$\n\n$$\\gamma_{xp}=\\int_{\\mathbb R^2}(x-\\bar x)(p-\\bar p)W(x,p)\\,dx\\,dp.$$",
+      "id": "central-covariance",
+      "lean_fragment": "noncomputable def HertzJabbourCerf2017.covarianceXX (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.1 - HertzJabbourCerf2017.meanX W) ^ 2 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.covariancePP (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.2 - HertzJabbourCerf2017.meanP W) ^ 2 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.covarianceXP (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.1 - HertzJabbourCerf2017.meanX W) * (r.2 - HertzJabbourCerf2017.meanP W) * W r.1 r.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All integrals use Lebesgue measure. Assume that $W_x\\ln W_x$ and $W_p\\ln W_p$ are integrable on $\\mathbb R$ and that $(x^2+p^2)W(x,p)$ is integrable on $\\mathbb R^2$.",
+      "id": "integrability",
+      "lean_fragment": "    Integrable (fun x => HertzJabbourCerf2017.marginalX W x * Real.log (HertzJabbourCerf2017.marginalX W x)) →\n    Integrable (fun p => HertzJabbourCerf2017.marginalP W p * Real.log (HertzJabbourCerf2017.marginalP W p)) →\n    Integrable (fun r : ℝ × ℝ => (r.1 ^ 2 + r.2 ^ 2) * W r.1 r.2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the covariance-corrected entropy-power uncertainty relation hold for every finite mixture of physical one-mode Gaussian states satisfying the assumptions below? In units with $\\hbar=1$, the relation takes the following entropic form, Eq. (25) of Hertz, Jabbour and Cerf.\n\n$$h(W_x)+h(W_p)-\\frac12\\ln\\!\\left(\\frac{\\gamma_{xx}\\gamma_{pp}}{\\det\\gamma}\\right)\\ge\\ln(\\pi e),\\qquad \\det\\gamma=\\gamma_{xx}\\gamma_{pp}-\\gamma_{xp}^{2}.$$",
+      "id": "covariance-corrected-bound",
+      "lean_fragment": "    Real.log (Real.pi * Real.exp 1) ≤\n      HertzJabbourCerf2017.densityEntropy (HertzJabbourCerf2017.marginalX W) + HertzJabbourCerf2017.densityEntropy (HertzJabbourCerf2017.marginalP W) -\n        1 / 2 * Real.log (HertzJabbourCerf2017.covarianceXX W * HertzJabbourCerf2017.covariancePP W /\n          (HertzJabbourCerf2017.covarianceXX W * HertzJabbourCerf2017.covariancePP W - HertzJabbourCerf2017.covarianceXP W ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the finite-mixture instance of Eq. (25) in units with ℏ = 1, with explicit Gaussian Wigner densities, central covariance of the mixture and three integrability hypotheses.",
+      "credit": "Anaelle Hertz, Michael G. Jabbour and Nicolas J. Cerf introduced the bound and gave a conditional variational argument in 2017. TrureTuring supplied a Lean refutation for the finite Gaussian-mixture instance at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Hertz, Jabbour and Cerf introduced a covariance correction to sharpen the quadrature entropy bound for correlated states. Finite one-mode Gaussian mixtures test that bound on physical mixed states.",
+      "statement": "Does the covariance-corrected entropy-power uncertainty relation hold for every finite mixture of physical one-mode Gaussian states satisfying the assumptions below? In units with $\\hbar=1$, the relation takes the following entropic form, Eq. (25) of Hertz, Jabbour and Cerf.\n\n$$h(W_x)+h(W_p)-\\frac12\\ln\\!\\left(\\frac{\\gamma_{xx}\\gamma_{pp}}{\\det\\gamma}\\right)\\ge\\ln(\\pi e),\\qquad \\det\\gamma=\\gamma_{xx}\\gamma_{pp}-\\gamma_{xp}^{2}.$$",
+      "title": "Hertz–Jabbour–Cerf covariance-corrected entropy-power uncertainty relation for finite one-mode Gaussian mixtures"
+    },
+    "zh": {
+      "contribution": "登记命题将式 (25) 限定于归一化单位下的物理单模高斯态有限混合，并明确高斯 Wigner 密度、混合态的中心协方差及三项可积性条件。",
+      "credit": "Anaelle Hertz、Michael G. Jabbour 和 Nicolas J. Cerf 于 2017 年提出该不等式并给出依赖额外假设的变分论证。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 给出有限高斯混合情形的 Lean 否证。",
+      "motivation": "Hertz、Jabbour 和 Cerf 用协方差修正来提高有位置与动量相关性时的正交分量熵下界。单模高斯态的有限混合提供了检验该下界的物理混合态。",
+      "statement": "对于满足下列假设的任意物理单模高斯态的有限混合，协方差修正熵功率不确定性关系是否成立？取 $\\hbar=1$ 时，该关系的熵形式为 Hertz、Jabbour 与 Cerf 的式 (25)。\n\n$$h(W_x)+h(W_p)-\\frac12\\ln\\!\\left(\\frac{\\gamma_{xx}\\gamma_{pp}}{\\det\\gamma}\\right)\\ge\\ln(\\pi e),\\qquad \\det\\gamma=\\gamma_{xx}\\gamma_{pp}-\\gamma_{xp}^{2}.$$",
+      "title": "Hertz–Jabbour–Cerf 协方差修正熵功率不确定性关系的单模高斯态有限混合情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175255-7655-HertzJabbourCerfCovarianceBoundGaussianMixtures",
+  "review_scope": {
+    "boundary_cases": "Normalization excludes n = 0 and admits individual zero weights. The determinant threshold includes equality at 1/4. The strictly positive definite mixture covariance keeps the logarithm defined.",
+    "correspondence": {
+      "conclusion": "Subtract half the natural logarithm of the ratio of the product of the mixture variances to the mixture covariance determinant. The resulting sum is at least ln(πe).",
+      "correspondence": "The frozen target matches pinned claim after expanding the finite mixture, with matching quantifiers, integrals and inequality direction. Its negation is the type of the cited result after unfolding these definitions.",
+      "definitions": "Use the quadrature entropies and Wigner marginals of Eqs. (7)–(8) and the central symmetrized covariance of Eq. (3), applied to explicit Gaussian mixtures.",
+      "hypotheses": "Each finite family has nonnegative normalized weights and physical component covariances. The two marginal entropy integrands and the radial second-moment integrand are integrable.",
+      "reviewer": "site-review-f2rl5NLkYkEf5Hsau1TaKGq_kemz4tuaND0UevyrWhc",
+      "scope": "This registration fixes the finite mixtures of physical one-mode Gaussian Wigner densities appearing in the archive. The paper formulates an all-state bound, and the finite-mixture specialization suffices for the cited refutation.",
+      "source_statement": "Hertz, Jabbour and Cerf, arXiv:1702.07286v2, §III.B p. 5 Eq. (25) and its all-state assertion. Eq. (26) is the entropy-power form."
+    },
+    "dependencies": "The frozen target imports Mathlib for real functions, finite sums and Lebesgue integration. The fixed upstream result provides the disproof. The Wigner interpretation is documented in the archive.",
+    "domains": "The component index type is Fin n for n a natural number. Parameters and quadratures are real, marginals live on the real line, and means and covariances use the real product plane.",
+    "nonvacuity": "The fixed disproof instantiates the entire antecedent using two half-weight displaced vacua with means (6,6) and (−6,−6) and supplies all three integrability premises.",
+    "preparer": "site-publication-495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
+    "reviewer": "site-review-f2rl5NLkYkEf5Hsau1TaKGq_kemz4tuaND0UevyrWhc",
+    "source_sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc",
+    "target_digest": "5c1fe0a5ed0fb76d2008e4b05e8af27bc12c830952ad775b78e94ae83cb166b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Michael G. Jabbour",
+      "Nicolas J. Cerf"
+    ],
+    "locator": "arXiv:1702.07286v2, §III.B, p. 5, Eq. (25), equivalent entropy-power form Eq. (26), and the all-state assertion immediately after Eq. (25). See §III.C, pp. 6–8, for the partial variational argument.",
+    "path": "README.md",
+    "prior_credit": "Hertz, Jabbour and Cerf state Eq. (25) for all states and give a partial argument that assumes uniqueness of the Gaussian minimizers and concavity for the mixed-state extension. TrureTuring's pinned result refutes the inequality on the stated finite-mixture class by exhibiting a mixture of two displaced vacuum states.",
+    "revision": "495b2e184aa4d2e0e0c3c4758ce7a520eecc4dca",
+    "sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc"
+  },
+  "source_digest": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc",
+  "sources": {
+    "README.md": {
+      "sha256": "6baae58b209c930b21c700966a64df4f332de85a2e94a834f36a72a936a107dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- The one-mode Gaussian Wigner density, in units with normalized Planck units. -/\nnoncomputable def HertzJabbourCerf2017.gaussianWigner (μx μp a b c x p : ℝ) : ℝ :=\n  (2 * Real.pi * Real.sqrt (a * c - b ^ 2))⁻¹ *\n    Real.exp (-(c * (x - μx) ^ 2 - 2 * b * (x - μx) * (p - μp) +\n      a * (p - μp) ^ 2) / (2 * (a * c - b ^ 2)))\n\nnoncomputable def HertzJabbourCerf2017.marginalX (W : ℝ → ℝ → ℝ) (x : ℝ) : ℝ := ∫ p, W x p\n\nnoncomputable def HertzJabbourCerf2017.marginalP (W : ℝ → ℝ → ℝ) (p : ℝ) : ℝ := ∫ x, W x p\n\nnoncomputable def HertzJabbourCerf2017.densityEntropy (f : ℝ → ℝ) : ℝ := -(∫ x, f x * Real.log (f x))\n\nnoncomputable def HertzJabbourCerf2017.meanX (W : ℝ → ℝ → ℝ) : ℝ := ∫ r : ℝ × ℝ, r.1 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.meanP (W : ℝ → ℝ → ℝ) : ℝ := ∫ r : ℝ × ℝ, r.2 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.covarianceXX (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.1 - HertzJabbourCerf2017.meanX W) ^ 2 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.covariancePP (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.2 - HertzJabbourCerf2017.meanP W) ^ 2 * W r.1 r.2\n\nnoncomputable def HertzJabbourCerf2017.covarianceXP (W : ℝ → ℝ → ℝ) : ℝ :=\n  ∫ r : ℝ × ℝ, (r.1 - HertzJabbourCerf2017.meanX W) * (r.2 - HertzJabbourCerf2017.meanP W) * W r.1 r.2\n\n/-- Eq. (25) for finite mixtures of physical one-mode Gaussian Wigner densities. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (w μx μp a b c : Fin n → ℝ),\n    (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 →\n    (∀ i, 0 < a i) → (∀ i, 0 < c i) →\n    (∀ i, (1 : ℝ) / 4 ≤ a i * c i - b i ^ 2) →\n    let W := fun x p => ∑ i : Fin n,\n      w i * HertzJabbourCerf2017.gaussianWigner (μx i) (μp i) (a i) (b i) (c i) x p\n    Integrable (fun x => HertzJabbourCerf2017.marginalX W x * Real.log (HertzJabbourCerf2017.marginalX W x)) →\n    Integrable (fun p => HertzJabbourCerf2017.marginalP W p * Real.log (HertzJabbourCerf2017.marginalP W p)) →\n    Integrable (fun r : ℝ × ℝ => (r.1 ^ 2 + r.2 ^ 2) * W r.1 r.2) →\n    Real.log (Real.pi * Real.exp 1) ≤\n      HertzJabbourCerf2017.densityEntropy (HertzJabbourCerf2017.marginalX W) + HertzJabbourCerf2017.densityEntropy (HertzJabbourCerf2017.marginalP W) -\n        1 / 2 * Real.log (HertzJabbourCerf2017.covarianceXX W * HertzJabbourCerf2017.covariancePP W /\n          (HertzJabbourCerf2017.covarianceXX W * HertzJabbourCerf2017.covariancePP W - HertzJabbourCerf2017.covarianceXP W ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "5c1fe0a5ed0fb76d2008e4b05e8af27bc12c830952ad775b78e94ae83cb166b5"
+  },
+  "target_id": "proposition"
+}
